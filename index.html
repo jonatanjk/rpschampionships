@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK RPS Championships — London, Winter 2027</title>
+<meta name="description" content="Three throws. One champion. The UK RPS Championships, a rock paper scissors tournament coming to London in winter 2027.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230A0A0C'/%3E%3Cpolygon points='50,12 88,78 12,78' fill='none' stroke='%23FFB81C' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cinzel:wght@700;900&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian:#0A0A0C; --basalt:#16161B; --ash:#8C8A84; --bone:#F2ECDD;
+    --gold:#FFB81C; --blood:#C1121F; --ember:#FF5E1A;
+    --display:'Cinzel',Georgia,'Times New Roman',serif;
+    --label:'Barlow Condensed','Arial Narrow',sans-serif;
+    --body:'Cormorant Garamond',Georgia,serif;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--obsidian); color:var(--bone); font-family:var(--body); font-size:1.3rem; line-height:1.5; overflow-x:hidden; }
+  body::before { /* vignette + noise */
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  .label { font-family:var(--label); font-weight:700; text-transform:uppercase; letter-spacing:.25em; font-size:.9rem; color:var(--gold); }
+  h1,h2,h3 { font-family:var(--display); font-weight:900; text-transform:uppercase; letter-spacing:.08em; line-height:1.05; }
+  section { position:relative; padding:14vh 1.5rem; text-align:center; }
+  .wrap { max-width:62rem; margin:0 auto; }
+
+  /* NAV */
+  nav { position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:1.4rem 2rem; }
+  nav .mark { font-family:var(--display); font-weight:900; letter-spacing:.2em; color:var(--gold); }
+  nav a { font-family:var(--label); font-weight:700; text-transform:uppercase; letter-spacing:.25em; font-size:.85rem; color:var(--bone); text-decoration:none; margin-left:1.8rem; }
+  nav a:hover { color:var(--gold); }
+
+  /* HERO */
+  .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;
+    background:radial-gradient(circle at 50% 42%, rgba(255,94,26,.22), rgba(193,18,31,.08) 35%, transparent 62%); }
+  .sigil { width:min(46vh,78vw); height:auto; margin-bottom:2.5rem; filter:drop-shadow(0 0 40px rgba(255,184,28,.35)); }
+  .sigil .orbit { transform-origin:100px 100px; animation:spin 60s linear infinite; }
+  .sigil .upright { transform-box:fill-box; transform-origin:center; animation:spin 60s linear infinite reverse; }
+  .sigil .node { animation:pulse 9s infinite; transform-box:fill-box; transform-origin:center; }
+  .sigil .n2 { animation-delay:3s; } .sigil .n3 { animation-delay:6s; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes pulse { 0%,25%,100% { opacity:.55; transform:scale(1);} 8%,16% { opacity:1; transform:scale(1.18);} }
+  .wordmark { font-size:clamp(3rem,12vw,10rem); background:linear-gradient(180deg,var(--gold) 25%,var(--ember));
+    -webkit-background-clip:text; background-clip:text; color:transparent; animation:rise 1.6s ease-out both; }
+  .wordmark small { display:block; font-size:.34em; letter-spacing:.5em; margin-top:.3em; -webkit-text-fill-color:var(--bone); }
+  @keyframes rise { from { opacity:0; letter-spacing:.3em; transform:translateY(20px);} to { opacity:1; letter-spacing:.08em; transform:none; } }
+  .stats { display:flex; gap:1.2rem 2.2rem; flex-wrap:wrap; justify-content:center; margin:2.2rem 0 2.6rem; }
+  .stats span { font-family:var(--label); font-weight:700; text-transform:uppercase; letter-spacing:.28em; font-size:1rem; }
+  .stats span + span::before { content:"◆"; color:var(--blood); margin-right:2.2rem; font-size:.7rem; vertical-align:middle; }
+  .btn { display:inline-block; font-family:var(--label); font-weight:700; text-transform:uppercase; letter-spacing:.25em; font-size:1rem;
+    padding:1rem 2.2rem; border:2px solid var(--gold); color:var(--gold); text-decoration:none; position:relative; overflow:hidden; transition:.3s; }
+  .btn::after { content:""; position:absolute; left:0; bottom:0; height:4px; width:0; background:var(--blood); transition:width .4s; }
+  .btn:hover { background:var(--gold); color:var(--obsidian); } .btn:hover::after { width:100%; }
+  .btn.primary { background:linear-gradient(90deg,var(--gold),var(--ember)); color:var(--obsidian); border-color:transparent; }
+
+  /* MARQUEE */
+  .marquee { border-block:1px solid var(--gold); overflow:hidden; padding:1.1rem 0; background:var(--basalt); }
+  .marquee div { display:inline-block; white-space:nowrap; animation:slide 40s linear infinite; font-family:var(--display); font-weight:900; font-size:2.4rem;
+    letter-spacing:.2em; color:transparent; -webkit-text-stroke:1px var(--gold); }
+  @keyframes slide { to { transform:translateX(-50%); } }
+
+  /* DIVIDER */
+  .divider { display:flex; align-items:center; gap:1rem; max-width:30rem; margin:0 auto 3rem; }
+  .divider::before,.divider::after { content:""; flex:1; height:1px; background:var(--gold); }
+  .divider i { width:10px; height:10px; background:var(--gold); transform:rotate(45deg); }
+  .divider i:nth-child(2) { background:var(--blood); }
+  h2 { font-size:clamp(2rem,6vw,4.5rem); margin:.4rem 0 1.4rem; }
+  h2 em { font-style:normal; color:var(--gold); }
+  .lead { max-width:40rem; margin:0 auto; color:var(--ash); }
+  .lead strong { color:var(--bone); font-weight:600; }
+
+  /* LAWS */
+  .laws { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.5rem; margin-top:3.5rem; }
+  .card { background:var(--basalt); padding:2.4rem 1.6rem; position:relative; transition:transform .3s, box-shadow .3s; }
+  .card::before,.card::after { content:""; position:absolute; width:22px; height:22px; border:2px solid var(--gold); }
+  .card::before { top:-1px; left:-1px; border-right:0; border-bottom:0; }
+  .card::after { bottom:-1px; right:-1px; border-left:0; border-top:0; }
+  .card:hover { transform:translateY(-6px); box-shadow:0 18px 50px rgba(193,18,31,.25); }
+  .card svg { width:64px; height:64px; margin-bottom:1.2rem; }
+  .card h3 { font-size:1.5rem; color:var(--gold); margin-bottom:.8rem; }
+  .card p { color:var(--bone); }
+  .card .label { display:block; margin-bottom:.8rem; color:var(--blood); }
+
+  /* CALL */
+  .call { background:radial-gradient(circle at 50% 100%, rgba(193,18,31,.28), transparent 60%), var(--basalt); }
+  .call .btns { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; margin-top:2.5rem; }
+
+
+
+  #toast { position:fixed; left:50%; bottom:2rem; transform:translate(-50%,20px); background:var(--gold); color:var(--obsidian); font-family:var(--label); font-weight:700; letter-spacing:.15em; text-transform:uppercase; padding:.9rem 1.4rem; opacity:0; pointer-events:none; transition:.3s; z-index:100; }
+  #toast.show { opacity:1; transform:translate(-50%,0); }
+  footer { padding:3rem 1.5rem; text-align:center; color:var(--ash); font-size:1rem; border-top:1px solid #2a2a31; }
+  footer .label { color:var(--ash); display:block; margin-bottom:.8rem; }
+
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .9s, transform .9s; }
+  .reveal.in { opacity:1; transform:none; }
+  @media (max-width:640px){ nav a{display:none;} .stats span + span::before{display:none;} }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important;} .reveal{opacity:1;transform:none;} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-rock" viewBox="0 0 64 64"><path d="M9 42 L7 29 L16 17 L29 11 L43 13 L55 23 L57 39 L48 52 L24 55 Z"/><path d="M16 17 L27 27 L43 13 M27 27 L31 42 L9 42 M31 42 L48 52 M27 27 L45 31 L55 23 M45 31 L57 39"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 64 64"><path d="M14 6 H40 L52 18 V58 H14 Z"/><path d="M40 6 V18 H52"/><path d="M22 30 H44 M22 40 H44 M22 50 H36"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 64 64"><path d="M21 4 L39 46 M43 4 L25 46" stroke-width="4" stroke-linecap="round"/><circle cx="42.2" cy="53.4" r="7.5"/><circle cx="21.8" cy="53.4" r="7.5"/><circle cx="32" cy="25" r="2.8" fill="#0A0A0C"/></symbol>
+</defs></svg>
+
+<nav>
+  <span class="mark">RPS</span>
+  <div><a href="#laws">The Laws</a><a href="#join">Join</a></div>
+</nav>
+
+<header class="hero">
+  <svg class="sigil" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#FFB81C"/><stop offset="1" stop-color="#FF5E1A"/></linearGradient></defs>
+    <g class="orbit">
+    <circle cx="100" cy="100" r="95" fill="none" stroke="url(#g)" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>
+    <g fill="none" stroke="url(#g)" stroke-width="2.5">
+      <!-- cycle: rock -> scissors -> paper -> rock -->
+      <path d="M117 67.4 L131.7 92.9"/><path d="M119.7 131 L90.3 131"/><path d="M63.3 101.6 L78 76.1"/>
+      <polygon points="136.7,101.6 127.4,95.4 136,90.4" fill="#FFB81C" stroke="none"/>
+      <polygon points="80.3,131 90.3,126 90.3,136" fill="#FFB81C" stroke="none"/>
+      <polygon points="83,67.4 82.3,78.6 73.7,73.6" fill="#FFB81C" stroke="none"/>
+    </g>
+    <g class="node n1"><g class="upright"><circle cx="100" cy="38" r="32" fill="#0A0A0C" stroke="url(#g)" stroke-width="3"/>
+      <svg x="72" y="10" width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#FFB81C" stroke-width="3" stroke-linejoin="round"><use href="#i-rock"/></svg></g></g>
+    <g class="node n2"><g class="upright"><circle cx="153.7" cy="131" r="32" fill="#0A0A0C" stroke="url(#g)" stroke-width="3"/>
+      <svg x="125.7" y="103" width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#FFB81C" stroke-width="3" stroke-linejoin="round"><use href="#i-scissors"/></svg></g></g>
+    <g class="node n3"><g class="upright"><circle cx="46.3" cy="131" r="32" fill="#0A0A0C" stroke="url(#g)" stroke-width="3"/>
+      <svg x="18.3" y="103" width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#FFB81C" stroke-width="3" stroke-linejoin="round"><use href="#i-paper"/></svg></g></g>
+    </g>
+  </svg>
+  <h1 class="wordmark">RPS<small>UK Championships</small></h1>
+  <div class="stats"><span>London</span><span>Winter 2027</span></div>
+  <a class="btn primary" href="#join">Enter the Arena</a>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>ROCK · PAPER · SCISSORS · ROCK · PAPER · SCISSORS · ROCK · PAPER · SCISSORS · ROCK · PAPER · SCISSORS · ROCK · PAPER · SCISSORS · ROCK · PAPER · SCISSORS · ROCK · PAPER · SCISSORS · ROCK · PAPER · SCISSORS · </div></div>
+
+<section id="laws">
+  <div class="wrap reveal">
+    <div class="divider"><i></i><i></i><i></i></div>
+    <span class="label">I · The Laws</span>
+    <h2>Three throws. <em>One champion.</em></h2>
+    <div class="laws">
+      <div class="card">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#FFB81C" stroke-width="3" stroke-linejoin="round"><use href="#i-rock"/></svg>
+        <span class="label">Law One</span><h3>Rock</h3><p>Rock breaks scissors.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#FFB81C" stroke-width="3" stroke-linejoin="round"><use href="#i-paper"/></svg>
+        <span class="label">Law Two</span><h3>Paper</h3><p>Paper smothers rock.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#FFB81C" stroke-width="3" stroke-linejoin="round"><use href="#i-scissors"/></svg>
+        <span class="label">Law Three</span><h3>Scissors</h3><p>Scissors cut paper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="call">
+  <div class="wrap reveal">
+    <div class="divider"><i></i><i></i><i></i></div>
+    <span class="label">II · The Call</span>
+    <h2>Watch <em>this space.</em></h2>
+    <p class="lead">Players, hosts and backers: the arena is being built. Leave your name and we will send word when the gates open.</p>
+    <div class="btns">
+            <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeZE9pFfODMu805PilGsbhc_md_rm90V7p2wDb2owFuO7Zrlw/viewform" target="_blank" rel="noopener">Keep me posted</a>
+      <a class="btn" href="mailto:hello@rpschampionships.com?subject=Sponsorship%20enquiry">Sponsor the arena</a>
+      <a class="btn" href="mailto:hello@rpschampionships.com?subject=Venue%20enquiry">Host the final</a>
+    </div>
+    <p class="lead" style="margin-top:2rem">Or write to <a href="mailto:hello@rpschampionships.com" class="mail" style="color:var(--gold)">hello@rpschampionships.com</a></p>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <span class="label">UK RPS Championships · London · Winter 2027</span>
+  An independent event. Not affiliated with, sanctioned by, or a continuation of any other rock paper scissors organisation or championship.
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // mailto links do nothing without a desktop mail app, so also copy the address and say so
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', () => {
+    const addr = a.getAttribute('href').replace('mailto:','').split('?')[0];
+    const t = document.getElementById('toast');
+    const show = msg => { t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 4000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(addr).then(() => show('Email address copied: ' + addr), () => show('Email us at ' + addr));
+    else show('Email us at ' + addr);
+  }));
+</script>
+</body>
+</html>
